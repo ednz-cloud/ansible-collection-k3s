@@ -1,3 +1,9 @@
+## v0.4.3 (2026-12-14)
+
+### Refactor
+
+- **roles**: use ansible_facts instead of injected fact variables
+
 ## v0.4.2 (2026-12-14)
 
 ### Fix
