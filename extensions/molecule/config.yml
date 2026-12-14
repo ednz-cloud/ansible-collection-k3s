@@ -16,6 +16,7 @@ provisioner:
       remote_tmp: /tmp/.ansible
   env:
     ANSIBLE_ROLES_PATH: ../../roles/
+    ANSIBLE_INJECT_FACTS_AS_VARS: "false"
 verifier:
   name: ansible
 scenario:

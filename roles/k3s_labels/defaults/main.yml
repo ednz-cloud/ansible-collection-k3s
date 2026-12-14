@@ -20,7 +20,7 @@ k3s_labels_kubeconfig_context: default
 # description-lines:
 # The name of the Kubernetes node to manage labels for.
 # Defaults to the Ansible hostname, which matches the k3s node name.
-k3s_labels_node_name: "{{ ansible_hostname }}"
+k3s_labels_node_name: "{{ ansible_facts['hostname'] }}"
 
 # title: Keep default labels
 # required: true

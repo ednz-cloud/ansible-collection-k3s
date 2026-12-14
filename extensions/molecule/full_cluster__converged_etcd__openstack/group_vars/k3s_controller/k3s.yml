@@ -28,7 +28,7 @@ k3s_server_listen_port: 6443
 k3s_server_advertise_addr: "{{ ansible_facts['enp3s0']['ipv4']['address'] }}"
 k3s_server_tls_sans:
   - "{{ k3s_server_advertise_addr }}"
-  - "{{ ansible_hostname }}"
+  - "{{ ansible_facts['hostname'] }}"
   - "{{ inventory_hostname }}"
 k3s_server_enable_secrets_encryption: false
 

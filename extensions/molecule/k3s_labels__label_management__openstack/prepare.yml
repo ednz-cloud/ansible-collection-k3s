@@ -69,7 +69,7 @@
         - name: Get node information
           kubernetes.core.k8s_info:
             kind: Node
-            name: "{{ ansible_hostname }}"
+            name: "{{ ansible_facts['hostname'] }}"
             kubeconfig: /etc/rancher/k3s/k3s.yaml
           register: node_info
 

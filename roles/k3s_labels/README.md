@@ -30,7 +30,7 @@ Description: Apply .
 |--------------|--------------|-------------|------------|-------------|
 | [k3s_labels_kubeconfig_path](defaults/main.yml#L9)   | str | `/etc/rancher/k3s/k3s.yaml` |    true  |  Kubeconfig path |
 | [k3s_labels_kubeconfig_context](defaults/main.yml#L16)   | str | `default` |    true  |  Kubeconfig context |
-| [k3s_labels_node_name](defaults/main.yml#L23)   | str | `{{ ansible_hostname }}` |    true  |  Node name |
+| [k3s_labels_node_name](defaults/main.yml#L23)   | str | `{{ ansible_facts['hostname'] }}` |    true  |  Node name |
 | [k3s_labels_keep_default_labels](defaults/main.yml#L31)   | bool | `True` |    true  |  Keep default labels |
 | [k3s_labels_append](defaults/main.yml#L39)   | dict | `{}` |    true  |  Labels to append |
 | [k3s_labels_keep](defaults/main.yml#L48)   | list | `[]` |    true  |  Labels to keep |

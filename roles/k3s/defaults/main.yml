@@ -121,7 +121,7 @@ k3s_server_listen_port: 6443
 # The IP address to advertise for the API server.
 # Defaults to the node's default IPv4 address.
 # Use a specific IP if the node has multiple interfaces.
-k3s_server_advertise_addr: "{{ ansible_default_ipv4.address }}"
+k3s_server_advertise_addr: "{{ ansible_facts['default_ipv4']['address'] }}"
 
 # title: TLS SANs
 # required: true
@@ -130,8 +130,8 @@ k3s_server_advertise_addr: "{{ ansible_default_ipv4.address }}"
 # Should include all IPs and hostnames used to access the API server.
 # This allows connecting via load balancer IPs, DNS names, etc.
 k3s_server_tls_sans:
-  - "{{ ansible_default_ipv4.address }}"
-  - "{{ ansible_hostname }}"
+  - "{{ ansible_facts['default_ipv4']['address'] }}"
+  - "{{ ansible_facts['hostname'] }}"
 
 # title: Enable secrets encryption
 # required: true

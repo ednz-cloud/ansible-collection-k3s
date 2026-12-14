@@ -42,10 +42,10 @@ Description: Install and configure k3s.
 | [k3s_logging_options](defaults/main.yml#L98)   | dict | `{}` |    true  |  Logging options |
 | [k3s_server_cluster_init](defaults/main.yml#L109)   | bool | `False` |    true  |  Initialize cluster |
 | [k3s_server_listen_port](defaults/main.yml#L116)   | int | `6443` |    true  |  Server listen port |
-| [k3s_server_advertise_addr](defaults/main.yml#L124)   | str | `{{ ansible_default_ipv4.address }}` |    true  |  Server advertise address |
+| [k3s_server_advertise_addr](defaults/main.yml#L124)   | str | `{{ ansible_facts['default_ipv4']['address'] }}` |    true  |  Server advertise address |
 | [k3s_server_tls_sans](defaults/main.yml#L132)   | list | `[]` |    true  |  TLS SANs |
-| [k3s_server_tls_sans.**0**](defaults/main.yml#L133)   | str | `{{ ansible_default_ipv4.address }}` |    None  |  None |
-| [k3s_server_tls_sans.**1**](defaults/main.yml#L134)   | str | `{{ ansible_hostname }}` |    None  |  None |
+| [k3s_server_tls_sans.**0**](defaults/main.yml#L133)   | str | `{{ ansible_facts['default_ipv4']['address'] }}` |    None  |  None |
+| [k3s_server_tls_sans.**1**](defaults/main.yml#L134)   | str | `{{ ansible_facts['hostname'] }}` |    None  |  None |
 | [k3s_server_enable_secrets_encryption](defaults/main.yml#L142)   | bool | `False` |    true  |  Enable secrets encryption |
 | [k3s_server_listeners_options](defaults/main.yml#L150)   | dict | `{}` |    true  |  Listener options |
 | [k3s_server_listeners_options.**bind-address**](defaults/main.yml#L151)   | str | `0.0.0.0` |    None  |  None |
@@ -194,7 +194,7 @@ Use with caution as these features may be unstable.<br></td></tr>
 | [k3s_deb_architecture_map.**aarch64**](vars/main.yml#L81)   | str | `arm64` |    None  |  None |
 | [k3s_deb_architecture_map.**armv7l**](vars/main.yml#L82)   | str | `arm` |    None  |  None |
 | [k3s_deb_architecture_map.**armv6l**](vars/main.yml#L83)   | str | `arm` |    None  |  None |
-| [k3s_architecture](vars/main.yml#L90)   | str | `{{ k3s_deb_architecture_map[ansible_architecture] ¦ default(ansible_architecture) }}` |    true  |  Architecture |
+| [k3s_architecture](vars/main.yml#L90)   | str | `{{ k3s_deb_architecture_map[ansible_facts['architecture']] ¦ default(ansible_facts['architecture']) }}` |    true  |  Architecture |
 | [k3s_default_join_addr](vars/main.yml#L97)   | str | `https://localhost:6443` |    true  |  Default join address |
 | [k3s_needs_to_join](vars/main.yml#L105)   | str | `<multiline value: folded_strip>` |    true  |  Needs to join |
 | [k3s_write_kubeconfig_mode](vars/main.yml#L117)   | str | `0644` |    true  |  Write kubeconfig mode |
@@ -238,7 +238,7 @@ Used for constructing download URLs.<br></td></tr>
 <tr><td><b>k3s_deb_architecture_map</b></td><td>Mapping of Ansible architecture names to Debian/k3s architecture names.<br>
 Used to determine the correct k3s binary to download.<br></td></tr>
 <tr><td><b>k3s_architecture</b></td><td>The architecture of the target system.<br>
-Automatically determined from ansible_architecture using the map above.<br></td></tr>
+Automatically determined from ansible_facts['architecture'] using the map above.<br></td></tr>
 <tr><td><b>k3s_default_join_addr</b></td><td>Default address used when k3s_join_addr is not specified.<br>
 Points to localhost, indicating this is the first server node.<br></td></tr>
 <tr><td><b>k3s_needs_to_join</b></td><td>Boolean indicating whether this node needs to join an existing cluster.<br>

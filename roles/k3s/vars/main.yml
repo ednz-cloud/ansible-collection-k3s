@@ -86,8 +86,8 @@ k3s_deb_architecture_map:
 # required: true
 # description-lines:
 # The architecture of the target system.
-# Automatically determined from ansible_architecture using the map above.
-k3s_architecture: "{{ k3s_deb_architecture_map[ansible_architecture] | default(ansible_architecture) }}"
+# Automatically determined from ansible_facts['architecture'] using the map above.
+k3s_architecture: "{{ k3s_deb_architecture_map[ansible_facts['architecture']] | default(ansible_facts['architecture']) }}"
 
 # title: Default join address
 # required: true

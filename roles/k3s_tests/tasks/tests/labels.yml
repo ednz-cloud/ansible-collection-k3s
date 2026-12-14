@@ -6,7 +6,7 @@
     - name: "tests | labels | Get node labels"
       kubernetes.core.k8s_info:
         kind: Node
-        name: "{{ ansible_hostname }}"
+        name: "{{ ansible_facts['hostname'] }}"
         kubeconfig: "{{ k3s_tests_kubeconfig_path }}"
       delegate_to: "{{ k3s_tests_delegation_target }}"
       register: _k3s_tests_node_labels
@@ -38,7 +38,7 @@
     - name: "tests | labels | Get node labels"
       kubernetes.core.k8s_info:
         kind: Node
-        name: "{{ ansible_hostname }}"
+        name: "{{ ansible_facts['hostname'] }}"
         kubeconfig: "{{ k3s_tests_kubeconfig_path }}"
       delegate_to: "{{ k3s_tests_delegation_target }}"
       register: _k3s_tests_node_absent_labels
@@ -58,7 +58,7 @@
     - name: "tests | labels | Get node labels"
       kubernetes.core.k8s_info:
         kind: Node
-        name: "{{ ansible_hostname }}"
+        name: "{{ ansible_facts['hostname'] }}"
         kubeconfig: "{{ k3s_tests_kubeconfig_path }}"
       delegate_to: "{{ k3s_tests_delegation_target }}"
       register: _k3s_tests_node_default_labels
