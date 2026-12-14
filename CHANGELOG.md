@@ -1,3 +1,9 @@
+## v0.4.2 (2026-12-14)
+
+### Fix
+
+- **deps**: update dependency ansible-core to >=2.22,<2.23
+
 ## v0.4.1 (2026-05-18)
 
 ### Fix
