@@ -65,6 +65,32 @@ include:
             - extensions/molecule/default/**/*
             - extensions/molecule/k3s__*/**/*
 
+  # This scenario creates 5 instances per job, so only test the latest
+  # release of each distribution
+  - project: ednz-cloud/gitlab-ci-library
+    ref: main
+    file: includes/molecule-e2e-tests.yml
+    inputs:
+      stage: e2e-tests
+      identifier: full_cluster
+      scenarios:
+        - full_cluster__converged_etcd__openstack
+      scenario_configs:
+        - '{"MOLECULE_TEST_OS":"Debian 13 trixie","MOLECULE_TEST_USER":"debian"}'
+        - '{"MOLECULE_TEST_OS":"Ubuntu 26.04 LTS Resolute Raccoon","MOLECULE_TEST_USER":"ubuntu"}'
+      needs:
+        - job: e2e-tests:pre:vault:get-secrets:pcp-w3rxsrj-dc4-a
+          artifacts: true
+        - job: e2e-tests:pre:set-molecule-env
+          artifacts: true
+      rules:
+        - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^master|main$/'
+          changes:
+            - roles/k3s/**/*
+            - extensions/molecule/config.yml
+            - extensions/molecule/default/**/*
+            - extensions/molecule/full_cluster__*/**/*
+
   - project: ednz-cloud/gitlab-ci-library
     ref: main
     file: includes/molecule-e2e-tests.yml
