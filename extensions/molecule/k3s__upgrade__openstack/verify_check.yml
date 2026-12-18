@@ -1,0 +1,3 @@
+---
+- name: Verify check mode
+  ansible.builtin.import_playbook: ../default/verify_check.yml

@@ -33,11 +33,55 @@
   become: true
   check_mode: true
   tasks:
+    - name: "Stat k3s files before check mode"
+      ansible.builtin.stat:
+        path: "{{ item }}"
+        checksum_algorithm: sha256
+      loop:
+        - /usr/local/bin/k3s
+        - /etc/rancher/k3s/.version
+      register: k3s_files_before
+
+    - name: "Get k3s service PID before check mode" # noqa: command-instead-of-module
+      ansible.builtin.command:
+        cmd: systemctl show --property MainPID --value k3s.service
+      register: k3s_pid_before
+      changed_when: false
+      check_mode: false
+
     - name: "Include ednz_cloud.k3s.k3s with upgraded version (check mode)"
       ansible.builtin.include_role:
         name: "ednz_cloud.k3s.k3s"
       vars:
         k3s_version: v1.35.1+k3s1
+
+    - name: "Stat k3s files after check mode"
+      ansible.builtin.stat:
+        path: "{{ item }}"
+        checksum_algorithm: sha256
+      loop:
+        - /usr/local/bin/k3s
+        - /etc/rancher/k3s/.version
+      register: k3s_files_after
+
+    - name: "Get k3s service PID after check mode" # noqa: command-instead-of-module
+      ansible.builtin.command:
+        cmd: systemctl show --property MainPID --value k3s.service
+      register: k3s_pid_after
+      changed_when: false
+      check_mode: false
+
+    - name: "Verify that check mode reported the upgrade and changed nothing"
+      vars:
+        k3s_checksums_before: "{{ k3s_files_before.results | map(attribute='stat.checksum') | list }}"
+        k3s_checksums_after: "{{ k3s_files_after.results | map(attribute='stat.checksum') | list }}"
+      ansible.builtin.assert:
+        that:
+          - _k3s_download_binary is changed
+          - k3s_checksums_after == k3s_checksums_before
+          - k3s_pid_after.stdout == k3s_pid_before.stdout
+        fail_msg: "The check mode upgrade changed the node, or did not report the binary as changed"
+        success_msg: "The check mode upgrade reported the new binary and changed nothing"
 
 - name: Side Effect - Upgrade k3s
   hosts: all

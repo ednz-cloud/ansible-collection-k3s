@@ -45,6 +45,8 @@ scenario:
     - syntax
     - create
     - prepare
+    - check
+    - verify verify_check.yml
     - converge
     - side_effect
     - verify

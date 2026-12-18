@@ -1,0 +1,25 @@
+---
+- name: Verify that check mode changed nothing
+  hosts: all
+  gather_facts: false
+  become: true
+  tasks:
+    - name: "Stat paths managed by the k3s role"
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - /usr/local/bin/k3s
+        - /etc/rancher/k3s
+        - /var/lib/rancher/k3s
+        - /etc/systemd/system/k3s.service
+      register: check_mode_paths
+
+    - name: "Verify that no path was created"
+      ansible.builtin.assert:
+        that:
+          - not item.stat.exists
+        fail_msg: "{{ item.item }} was created in check mode"
+        success_msg: "{{ item.item }} was not created in check mode"
+      loop: "{{ check_mode_paths.results }}"
+      loop_control:
+        label: "{{ item.item }}"

@@ -1,0 +1,21 @@
+---
+- name: Verify that check mode changed no labels
+  hosts: all
+  gather_facts: true
+  become: true
+  tasks:
+    - name: "Run k3s tests"
+      ansible.builtin.include_role:
+        name: ednz_cloud.k3s.k3s_tests
+      vars:
+        k3s_tests_include_tests:
+          - cluster-health
+          - labels
+        k3s_tests_expected_labels:
+          prepare-label: "true"
+          initial-setup: "complete"
+          stage: "prepare"
+        k3s_tests_absent_labels:
+          - converge-label
+          - environment
+          - managed-by

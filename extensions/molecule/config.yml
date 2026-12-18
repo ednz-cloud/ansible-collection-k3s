@@ -27,7 +27,10 @@ scenario:
     - syntax
     - create
     - prepare
+    - check
+    - verify verify_check.yml
     - converge
+    - idempotence
     - verify
     - cleanup
     - destroy

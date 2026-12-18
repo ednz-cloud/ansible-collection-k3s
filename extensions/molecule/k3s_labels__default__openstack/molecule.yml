@@ -38,15 +38,3 @@ verifier:
   name: ansible
 scenario:
   name: k3s_labels__default__openstack
-  test_sequence:
-    - dependency
-    - cleanup
-    - destroy
-    - syntax
-    - create
-    - prepare
-    - converge
-    - idempotence
-    - verify
-    - cleanup
-    - destroy
