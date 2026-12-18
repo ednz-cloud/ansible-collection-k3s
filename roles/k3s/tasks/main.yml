@@ -22,12 +22,14 @@
 - name: "K3S | Set restart-check variable"
   ansible.builtin.set_fact:
     _k3s_service_need_restart: true
-  when: ansible_facts.services[k3s_service_name~'.service'].state != 'running'
+  when: ansible_facts.services.get(k3s_service_name ~ '.service', {}).get('state') != 'running'
 
 - name: "K3S | Enable service: {{ k3s_service_name }}"
   ansible.builtin.service:
     name: "{{ k3s_service_name }}"
     enabled: true
+  # In check mode on a new node, the unit file has not been written
+  when: not ansible_check_mode or (k3s_service_name ~ '.service') in ansible_facts.services
 
 - name: "K3S | Reload systemd daemon"
   ansible.builtin.systemd:
@@ -39,4 +41,6 @@
     name: "{{ k3s_service_name }}"
     state: restarted
   throttle: 1
-  when: _k3s_service_need_restart
+  when:
+    - _k3s_service_need_restart
+    - not ansible_check_mode or (k3s_service_name ~ '.service') in ansible_facts.services

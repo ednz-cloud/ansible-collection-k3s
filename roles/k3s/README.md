@@ -292,13 +292,9 @@ This is merged into k3s_configuration when k3s_mode is 'agent'.<br></td></tr>
 | K3S ¦ Get current k3s version | ansible.builtin.slurp | True |
 | K3S ¦ Install k3s | block | True |
 | K3S ¦ Set k3s package name to download | ansible.builtin.set_fact | False |
-| K3S ¦ Download checksum file for k3s binary | ansible.builtin.get_url | False |
-| K3S ¦ Extract correct checksum from checksum file | ansible.builtin.command | False |
-| K3S ¦ Parse the expected checksum | ansible.builtin.set_fact | False |
 | K3S ¦ Install k3s version:{{ k3s_version }} | ansible.builtin.get_url | False |
 | K3S ¦ Update k3s version file | ansible.builtin.copy | False |
 | K3S ¦ Set restart-check variable | ansible.builtin.set_fact | False |
-| K3S ¦ Cleanup temporary directory | ansible.builtin.file | False |
 | K3S ¦ Copy systemd service file for k3s | ansible.builtin.template | False |
 | K3S ¦ Set reload-check & restart-check variable | ansible.builtin.set_fact | True |
 
@@ -313,7 +309,7 @@ This is merged into k3s_configuration when k3s_mode is 'agent'.<br></td></tr>
 | K3S ¦ Import configure.yml | ansible.builtin.include_tasks | False |
 | K3S ¦ Populate service facts | ansible.builtin.service_facts | False |
 | K3S ¦ Set restart-check variable | ansible.builtin.set_fact | True |
-| K3S ¦ Enable service: {{ k3s_service_name }} | ansible.builtin.service | False |
+| K3S ¦ Enable service: {{ k3s_service_name }} | ansible.builtin.service | True |
 | K3S ¦ Reload systemd daemon | ansible.builtin.systemd | True |
 | K3S ¦ Start service: {{ k3s_service_name }} | ansible.builtin.service | True |
 

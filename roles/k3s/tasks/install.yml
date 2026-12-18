@@ -45,40 +45,18 @@
           k3s{% if k3s_architecture == 'arm' %}-armhf{% endif %}{% if k3s_architecture == 'arm64' %}{{ k3s_architecture }}{% endif %}
         _k3s_shasum_file_name: >-
           sha256sum-{{ k3s_architecture }}.txt
-
-    - name: "install | Download checksum file for k3s binary"
-      ansible.builtin.get_url:
-        url: "{{ k3s_github_url }}/{{ k3s_github_project }}/releases/download/{{ _k3s_wanted_version }}/{{ _k3s_shasum_file_name }}"
-        dest: "/tmp/{{ _k3s_shasum_file_name }}"
-        mode: "0644"
-      register: _k3s_checksum_file
-      until: _k3s_checksum_file is succeeded
-      retries: 5
-      delay: 2
-      check_mode: false
-
-    - name: "install | Extract correct checksum from checksum file"
-      ansible.builtin.command:
-        cmd: 'grep "{{ _k3s_package_name }}$" /tmp/{{ _k3s_shasum_file_name }}'
-      changed_when: false
-      check_mode: false
-      register: _k3s_expected_checksum_line
-
-    - name: "install | Parse the expected checksum"
-      ansible.builtin.set_fact:
-        _k3s_expected_checksum: "{{ _k3s_expected_checksum_line.stdout.split()[0] }}"
+        _k3s_release_url: "{{ k3s_github_url }}/{{ k3s_github_project }}/releases/download/{{ _k3s_wanted_version }}"
 
     - name: "install | Install k3s version:{{ k3s_version }}"
       ansible.builtin.get_url:
-        url: "{{ k3s_github_url }}/{{ k3s_github_project }}/releases/download/{{ _k3s_wanted_version }}/{{ _k3s_package_name }}"
+        url: "{{ _k3s_release_url }}/{{ _k3s_package_name }}"
         dest: "{{ k3s_binary_path }}"
         mode: "0755"
-        checksum: "sha256:{{ _k3s_expected_checksum }}"
+        checksum: "sha256:{{ _k3s_release_url }}/{{ _k3s_shasum_file_name }}"
       register: _k3s_download_binary
       until: _k3s_download_binary is succeeded
       retries: 5
       delay: 2
-      check_mode: false
 
     - name: "install | Update k3s version file"
       ansible.builtin.copy:
@@ -91,13 +69,6 @@
     - name: "install | Set restart-check variable"
       ansible.builtin.set_fact:
         _k3s_service_need_restart: true
-
-    - name: "install | Cleanup temporary directory"
-      ansible.builtin.file:
-        path: "{{ item }}"
-        state: absent
-      loop:
-        - /tmp/{{ _k3s_shasum_file_name }}
 
 - name: "install | Copy systemd service file for k3s"
   ansible.builtin.template:
