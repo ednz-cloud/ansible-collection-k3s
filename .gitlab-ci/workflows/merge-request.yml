@@ -61,7 +61,9 @@ include:
         - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^master|main$/'
           changes:
             - roles/k3s/**/*
-            - molecule/k3s__*/**/*
+            - extensions/molecule/config.yml
+            - extensions/molecule/default/**/*
+            - extensions/molecule/k3s__*/**/*
 
   - project: ednz-cloud/gitlab-ci-library
     ref: main
@@ -87,4 +89,6 @@ include:
         - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^master|main$/'
           changes:
             - roles/k3s_labels/**/*
-            - molecule/k3s_labels__*/**/*
+            - extensions/molecule/config.yml
+            - extensions/molecule/default/**/*
+            - extensions/molecule/k3s_labels__*/**/*
