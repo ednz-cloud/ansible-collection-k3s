@@ -1,3 +1,10 @@
+## v0.4.4 (2026-12-18)
+
+### Fix
+
+- **roles/k3s**: use the correct binary name on arm64
+- **roles/k3s**: do not modify the node in check mode
+
 ## v0.4.3 (2026-12-14)
 
 ### Refactor
