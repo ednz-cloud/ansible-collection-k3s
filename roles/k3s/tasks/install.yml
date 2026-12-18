@@ -42,7 +42,7 @@
     - name: "install | Set k3s package name to download"
       ansible.builtin.set_fact:
         _k3s_package_name: >-
-          k3s{% if k3s_architecture == 'arm' %}-armhf{% endif %}{% if k3s_architecture == 'arm64' %}{{ k3s_architecture }}{% endif %}
+          k3s{% if k3s_architecture == 'arm' %}-armhf{% endif %}{% if k3s_architecture == 'arm64' %}-arm64{% endif %}
         _k3s_shasum_file_name: >-
           sha256sum-{{ k3s_architecture }}.txt
         _k3s_release_url: "{{ k3s_github_url }}/{{ k3s_github_project }}/releases/download/{{ _k3s_wanted_version }}"
