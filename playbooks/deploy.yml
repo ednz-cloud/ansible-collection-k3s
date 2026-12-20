@@ -1,11 +1,12 @@
 ---
-# Example playbook for deploying a k3s cluster with OpenStack CCM, Cinder CSI, and Flux CD.
+# Deploy a k3s cluster with optional bootstrap add-ons.
 #
-# This playbook composes the ednz_cloud.k3s collection roles:
+# This is the canonical entrypoint playbook for the ednz_cloud.k3s collection.
+# It composes the collection roles:
 #   - k3s          : installs and configures k3s
-#   - k3s_ccm      : deploys OpenStack Cloud Controller Manager
-#   - k3s_csi      : deploys Cinder CSI driver
-#   - k3s_flux     : deploys Flux CD
+#   - k3s_ccm      : deploys Cloud Controller Manager (provider-agnostic)
+#   - k3s_csi      : deploys CSI storage driver (provider-agnostic)
+#   - k3s_flux     : deploys Flux CD GitOps toolkit
 #   - k3s_labels   : manages node labels
 #
 # Inventory groups:
