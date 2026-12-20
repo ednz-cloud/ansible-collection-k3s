@@ -1,0 +1,15 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: true
+  become: true
+  tasks:
+    - name: "Run k3s Flux tests"
+      ansible.builtin.include_role:
+        name: ednz_cloud.k3s.k3s_tests
+      vars:
+        k3s_tests_include_tests:
+          - cluster-health
+          - flux
+        k3s_tests_delegate_to: "auto"
+        k3s_tests_mode: "{{ k3s_mode }}"

@@ -5,4 +5,4 @@
   tasks:
     - name: "Import the collection's deploy playbook"
       ansible.builtin.import_playbook:
-        name: ../../../playbooks/deploy.yml
+        name: ednz_cloud.k3s.deploy

@@ -1,0 +1,8 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  tasks:
+    - name: "Import the collection's deploy playbook"
+      ansible.builtin.import_playbook:
+        name: ednz_cloud.k3s.deploy

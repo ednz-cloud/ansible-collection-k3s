@@ -1,0 +1,9 @@
+---
+- name: Cleanup
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Remove generated k3s_secret.yml
+      ansible.builtin.file:
+        path: extensions/molecule/k3s_ccm__default__openstack/group_vars/k3s/k3s_secret.yml
+        state: absent
