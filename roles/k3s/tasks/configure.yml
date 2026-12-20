@@ -1,4 +1,9 @@
 ---
+- name: "configure | Initialize token file change tracking"
+  ansible.builtin.set_fact:
+    _k3s_server_token_file: {changed: false}
+    _k3s_agent_token_file: {changed: false}
+
 - name: "configure | Create k3s.env"
   ansible.builtin.template:
     src: k3s.env.j2
@@ -41,8 +46,8 @@
   ansible.builtin.set_fact:
     _k3s_service_need_restart: true
   when: _k3s_env_file.changed or
-    _k3s_server_token_file.changed | default(false) or
-    _k3s_agent_token_file.changed | default(false) or
+    _k3s_server_token_file.changed or
+    _k3s_agent_token_file.changed or
     _k3s_config_file.changed
 
 # ------------------------------------------------------------------
