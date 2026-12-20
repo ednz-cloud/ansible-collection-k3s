@@ -6,3 +6,4 @@ k3s_data_dir: /var/lib/rancher/k3s
 
 # Enable CCM for molecule integration testing
 k3s_ccm_enabled: true
+k3s_ccm_provider: openstack

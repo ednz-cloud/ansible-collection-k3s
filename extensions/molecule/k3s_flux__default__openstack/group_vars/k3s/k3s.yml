@@ -6,3 +6,6 @@ k3s_data_dir: /var/lib/rancher/k3s
 
 # Enable Flux for molecule integration testing
 k3s_flux_enabled: true
+k3s_flux_git_url: "https://github.com/fluxcd/flux2-kustomize-example.git"
+k3s_flux_git_branch: "main"
+k3s_flux_git_path: "./clusters/production"
