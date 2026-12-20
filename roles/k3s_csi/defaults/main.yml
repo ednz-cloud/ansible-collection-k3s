@@ -1,6 +1,13 @@
 ---
 # defaults file for k3s_csi
 
+# title: CSI provider
+# required: false
+# description-lines:
+# Storage provider for the CSI driver.
+# Supported: cinder (others can be added in future versions).
+k3s_csi_provider: cinder
+
 # title: K3s data directory
 # required: false
 # description-lines:
@@ -18,6 +25,42 @@ k3s_csi_user: root
 # description-lines:
 # The group under which k3s runs.
 k3s_csi_group: root
+
+# title: Cinder CSI config
+# required: false
+# description-lines:
+# Configuration for Cinder CSI driver.
+# Required when k3s_csi_provider is 'cinder'.
+# Uses OpenStack cloud-config Secret created by k3s_ccm role.
+k3s_csi_cinder_config: {}
+
+# title: AWS EBS CSI config (placeholder)
+# required: false
+# description-lines:
+# Placeholder for AWS EBS CSI configuration.
+# Reserved for future provider support.
+k3s_csi_aws_ebs_config: {}
+
+# title: Azure Disk CSI config (placeholder)
+# required: false
+# description-lines:
+# Placeholder for Azure Disk CSI configuration.
+# Reserved for future provider support.
+k3s_csi_azure_disk_config: {}
+
+# title: GCP PD CSI config (placeholder)
+# required: false
+# description-lines:
+# Placeholder for GCP Persistent Disk CSI configuration.
+# Reserved for future provider support.
+k3s_csi_gcp_pd_config: {}
+
+# title: Longhorn CSI config (placeholder)
+# required: false
+# description-lines:
+# Placeholder for Longhorn CSI configuration.
+# Reserved for future provider support.
+k3s_csi_longhorn_config: {}
 
 # title: CSI chart version
 # required: false

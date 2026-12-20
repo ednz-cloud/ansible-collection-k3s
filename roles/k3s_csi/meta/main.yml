@@ -4,7 +4,7 @@ galaxy_info:
   namespace: "ednz_cloud"
   role_name: "k3s_csi"
   author: "Mickael Razzouk"
-  description: "Deploy OpenStack Cinder CSI driver for k3s via auto-deploy manifests."
+  description: "Deploy CSI storage driver for k3s via auto-deploy manifests. Currently supports Cinder; provider-agnostic design for future storage backends."
   license: "license (BSD, MIT)"
   min_ansible_version: "2.10"
   platforms:
@@ -27,5 +27,6 @@ galaxy_info:
     - "csi"
     - "cinder"
     - "storage"
+    - "storageclass"
 
 dependencies: []

@@ -4,7 +4,7 @@ galaxy_info:
   namespace: "ednz_cloud"
   role_name: "k3s_flux"
   author: "Mickael Razzouk"
-  description: "Deploy Flux CD for k3s via auto-deploy manifests."
+  description: "Deploy Flux CD GitOps toolkit for k3s with customizable controllers, sync intervals, and Helm values."
   license: "license (BSD, MIT)"
   min_ansible_version: "2.10"
   platforms:
@@ -25,5 +25,6 @@ galaxy_info:
     - "k3s"
     - "flux"
     - "gitops"
+    - "continuous-delivery"
 
 dependencies: []

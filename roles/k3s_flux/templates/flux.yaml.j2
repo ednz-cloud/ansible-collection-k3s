@@ -13,30 +13,35 @@ spec:
   bootstrap: true
   valuesContent: |
     helmController:
-      create: true
+      create: {{ k3s_flux_controllers.helm.create | default(true) }}
     sourceController:
-      create: true
+      create: {{ k3s_flux_controllers.source.create | default(true) }}
     kustomizeController:
-      create: true
+      create: {{ k3s_flux_controllers.kustomize.create | default(true) }}
     notificationController:
-      create: true
+      create: {{ k3s_flux_controllers.notification.create | default(true) }}
     imageAutomationController:
-      create: false
+      create: {{ k3s_flux_controllers.image_automation.create | default(false) }}
     imageReflectionController:
-      create: false
+      create: {{ k3s_flux_controllers.image_reflection.create | default(false) }}
     rbac:
-      create: true
+      create: {{ k3s_flux_rbac.create | default(true) }}
     policies:
-      create: true
+      create: {{ k3s_flux_policies.create | default(true) }}
+{% if k3s_flux_helm_values | default({}) | length > 0 %}
+{% for key, value in k3s_flux_helm_values.items() %}
+    {{ key }}: {{ value | to_json }}
+{% endfor %}
+{% endif %}
 {% if k3s_flux_git_url | default('') | length > 0 %}
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
-  name: flux-system
+  name: {{ k3s_flux_git_repo_name | default('flux-system') }}
   namespace: flux-system
 spec:
-  interval: 1m0s
+  interval: {{ k3s_flux_git_interval }}
   ref:
     branch: {{ k3s_flux_git_branch }}
   url: {{ k3s_flux_git_url }}
@@ -44,13 +49,16 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: flux-system
+  name: {{ k3s_flux_kustomization_name | default('flux-system') }}
   namespace: flux-system
 spec:
-  interval: 10m0s
+  interval: {{ k3s_flux_kustomization_interval }}
   path: {{ k3s_flux_git_path }}
-  prune: true
+  prune: {{ k3s_flux_prune | default(true) }}
   sourceRef:
     kind: GitRepository
-    name: flux-system
+    name: {{ k3s_flux_git_repo_name | default('flux-system') }}
+{% if k3s_flux_kustomization_target_namespace | default('') | length > 0 %}
+  targetNamespace: {{ k3s_flux_kustomization_target_namespace }}
+{% endif %}
 {% endif %}

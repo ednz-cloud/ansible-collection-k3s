@@ -9,10 +9,10 @@
     owner: "{{ k3s_csi_user }}"
     group: "{{ k3s_csi_group }}"
 
-- name: "K3S CSI | Deploy Cinder CSI manifest"
+- name: "K3S CSI | Deploy CSI manifest ({{ k3s_csi_provider }})"
   ansible.builtin.template:
-    src: "cinder-csi.yaml.j2"
-    dest: "{{ k3s_csi_data_dir }}/server/manifests/cinder-csi.yaml"
+    src: "csi.yaml.j2"
+    dest: "{{ k3s_csi_data_dir }}/server/manifests/csi.yaml"
     owner: "{{ k3s_csi_user }}"
     group: "{{ k3s_csi_group }}"
     mode: "0600"

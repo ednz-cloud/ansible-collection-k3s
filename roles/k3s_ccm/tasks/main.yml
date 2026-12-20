@@ -9,10 +9,10 @@
     owner: "{{ k3s_ccm_user }}"
     group: "{{ k3s_ccm_group }}"
 
-- name: "K3S CCM | Deploy OpenStack CCM manifest"
+- name: "K3S CCM | Deploy CCM manifest ({{ k3s_ccm_provider }})"
   ansible.builtin.template:
-    src: "openstack-ccm.yaml.j2"
-    dest: "{{ k3s_ccm_data_dir }}/server/manifests/openstack-ccm.yaml"
+    src: "ccm.yaml.j2"
+    dest: "{{ k3s_ccm_data_dir }}/server/manifests/ccm.yaml"
     owner: "{{ k3s_ccm_user }}"
     group: "{{ k3s_ccm_group }}"
     mode: "0600"

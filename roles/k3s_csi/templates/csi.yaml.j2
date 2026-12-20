@@ -1,0 +1,14 @@
+{# CSI provider wrapper template - routes to provider-specific template #}
+{% if k3s_csi_provider == 'cinder' %}
+{% include 'cinder-csi.yaml.j2' %}
+{% elif k3s_csi_provider == 'aws-ebs' %}
+{# AWS EBS CSI template - TODO: implement #}
+{% elif k3s_csi_provider == 'azure-disk' %}
+{# Azure Disk CSI template - TODO: implement #}
+{% elif k3s_csi_provider == 'gcp-pd' %}
+{# GCP PD CSI template - TODO: implement #}
+{% elif k3s_csi_provider == 'longhorn' %}
+{# Longhorn CSI template - TODO: implement #}
+{% else %}
+{{ ansible_fail("Unsupported CSI provider: " ~ k3s_csi_provider ~ ". Supported: cinder, aws-ebs, azure-disk, gcp-pd, longhorn") }}
+{% endif %}

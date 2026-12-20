@@ -36,3 +36,62 @@ k3s_flux_git_branch: "main"
 # title: Flux path in repo
 # required: false
 k3s_flux_git_path: "./"
+
+# title: Flux Git sync interval
+# required: false
+# description-lines:
+# How often Flux checks the Git repository for changes.
+# Format: duration string (e.g., "1m0s", "5m", "1h")
+k3s_flux_git_interval: "1m0s"
+
+# title: Flux Kustomization interval
+# required: false
+# description-lines:
+# How often Flux reconciles Kustomizations.
+# Format: duration string (e.g., "10m0s", "30m", "1h")
+k3s_flux_kustomization_interval: "10m0s"
+
+# title: Flux controllers
+# required: false
+# description-lines:
+# Enable or disable individual Flux controllers.
+# Set create: false to disable a controller.
+k3s_flux_controllers:
+  helm:
+    create: true
+  source:
+    create: true
+  kustomize:
+    create: true
+  notification:
+    create: true
+  image_automation:
+    create: false
+  image_reflection:
+    create: false
+
+# title: Flux RBAC
+# required: false
+# description-lines:
+# Create RBAC resources for Flux.
+k3s_flux_rbac:
+  create: true
+
+# title: Flux policies
+# required: false
+# description-lines:
+# Create Flux policies (e.g., ImagePolicy, ImageUpdateAutomation).
+k3s_flux_policies:
+  create: true
+
+# title: Flux additional Helm values
+# required: false
+# description-lines:
+# Additional Helm values to merge into the flux2 chart values.
+# Use this for advanced customization not covered by other variables.
+# Example:
+#   k3s_flux_helm_values:
+#     logLevel: debug
+#     metrics:
+#       enabled: true
+k3s_flux_helm_values: {}

@@ -1,0 +1,12 @@
+{# CCM provider wrapper template - routes to provider-specific template #}
+{% if k3s_ccm_provider == 'openstack' %}
+{% include 'openstack-ccm.yaml.j2' %}
+{% elif k3s_ccm_provider == 'aws' %}
+{# AWS CCM template - TODO: implement #}
+{% elif k3s_ccm_provider == 'azure' %}
+{# Azure CCM template - TODO: implement #}
+{% elif k3s_ccm_provider == 'gcp' %}
+{# GCP CCM template - TODO: implement #}
+{% else %}
+{{ ansible_fail("Unsupported CCM provider: " ~ k3s_ccm_provider ~ ". Supported: openstack, aws, azure, gcp") }}
+{% endif %}

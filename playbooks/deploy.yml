@@ -23,6 +23,11 @@
   any_errors_fatal: true
   become: false
   tasks:
+    - name: "K3S | Set OpenStack instance ID from inventory"
+      when: openstack.id is defined
+      ansible.builtin.set_fact:
+        _k3s_openstack_instance_id: "{{ openstack.id }}"
+
     - name: "K3S | Ensure server manifests directory exists"
       when: k3s_extra_files | default(false)
       ansible.builtin.file:

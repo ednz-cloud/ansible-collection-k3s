@@ -1,6 +1,13 @@
 ---
 # defaults file for k3s_ccm
 
+# title: CCM provider
+# required: false
+# description-lines:
+# Cloud provider for the Cloud Controller Manager.
+# Supported: openstack (others can be added in future versions).
+k3s_ccm_provider: openstack
+
 # title: K3s data directory
 # required: false
 # description-lines:
@@ -23,9 +30,31 @@ k3s_ccm_group: root
 # required: false
 # description-lines:
 # Dictionary of OpenStack credentials for the CCM Secret.
+# Required when k3s_ccm_provider is 'openstack'.
 # Must include auth_url, region_name, tenant_name, application_credential_id,
 # and application_credential_secret.
 k3s_ccm_openstack_cloud_config: {}
+
+# title: AWS CCM config (placeholder)
+# required: false
+# description-lines:
+# Placeholder for AWS CCM configuration.
+# Reserved for future provider support.
+k3s_ccm_aws_cloud_config: {}
+
+# title: Azure CCM config (placeholder)
+# required: false
+# description-lines:
+# Placeholder for Azure CCM configuration.
+# Reserved for future provider support.
+k3s_ccm_azure_cloud_config: {}
+
+# title: GCP CCM config (placeholder)
+# required: false
+# description-lines:
+# Placeholder for GCP CCM configuration.
+# Reserved for future provider support.
+k3s_ccm_gcp_cloud_config: {}
 
 # title: CCM chart version
 # required: false
