@@ -1,0 +1,15 @@
+---
+- name: "postinstall | Install cron package"
+  ansible.builtin.package:
+    name: cron
+    state: present
+  when: k3s_enable_cleanup_cron
+
+- name: "postinstall | Setup cleanup cron for unused k3s data"
+  ansible.builtin.cron:
+    name: "Cleanup unused k3s data"
+    minute: "0"
+    hour: "4"
+    job: "/usr/local/bin/k3s crictl rmi --prune"
+    user: root
+  when: k3s_enable_cleanup_cron

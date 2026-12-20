@@ -97,20 +97,3 @@
         name: ednz_cloud.k3s.k3s_labels
         apply:
           delegate_to: "{{ groups['k3s_controller'][0] }}"
-
-    - name: "Install cron package"
-      ansible.builtin.include_role:
-        name: ednz_cloud.utils.manage_apt_packages
-      vars:
-        manage_apt_packages_list:
-          - name: cron
-            version: latest
-            state: present
-
-    - name: "Setup cleanup cron for unused k3s data"
-      ansible.builtin.cron:
-        name: "Cleanup unused k3s data"
-        minute: "0"
-        hour: "4"
-        job: "/usr/local/bin/k3s crictl rmi --prune"
-        user: root

@@ -256,3 +256,10 @@ k3s_agent_processes_flags_options: {}
 # See https://docs.k3s.io/cli/agent#experimental for configuration options
 # Use with caution as these features may be unstable.
 k3s_agent_experimental_options: {}
+
+# title: Enable cleanup cron
+# required: false
+# description-lines:
+# When true, installs cron and sets up automatic pruning of unused container images.
+# Runs daily at 04:00 UTC.
+k3s_enable_cleanup_cron: false

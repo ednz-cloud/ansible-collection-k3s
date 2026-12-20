@@ -44,3 +44,7 @@
   when:
     - _k3s_service_need_restart
     - not ansible_check_mode or (k3s_service_name ~ '.service') in ansible_facts.services
+
+- name: "K3S | Import postinstall.yml"
+  ansible.builtin.include_tasks: postinstall.yml
+  when: k3s_enable_cleanup_cron
