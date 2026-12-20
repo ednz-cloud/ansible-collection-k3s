@@ -6,6 +6,8 @@ k3s_data_dir: /var/lib/rancher/k3s
 
 # Enable collection add-ons for molecule integration testing
 k3s_ccm_enabled: true
+k3s_ccm_provider: openstack
 k3s_csi_enabled: true
+k3s_csi_provider: cinder
 k3s_flux_enabled: true
 k3s_labels_enabled: true

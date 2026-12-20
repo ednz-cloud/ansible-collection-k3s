@@ -12,5 +12,5 @@
         content: |
           ---
           k3s_cluster_secret: "{{ k3s_cluster_secret }}"
-        dest: extensions/molecule/k3s_ccm__default__openstack/group_vars/k3s/k3s_secret.yml
+        dest: "{{ playbook_dir }}/group_vars/k3s/k3s_secret.yml"
         mode: "0600"
