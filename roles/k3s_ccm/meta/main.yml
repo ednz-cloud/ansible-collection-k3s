@@ -4,7 +4,7 @@ galaxy_info:
   namespace: "ednz_cloud"
   role_name: "k3s_ccm"
   author: "Mickael Razzouk"
-  description: "Deploy Cloud Controller Manager for k3s via auto-deploy manifests. Currently supports OpenStack; provider-agnostic design for future cloud providers."
+  description: "Deploy Cloud Controller Manager for k3s. Supports OpenStack; extensible for other providers."
   license: "license (BSD, MIT)"
   min_ansible_version: "2.10"
   platforms:
@@ -25,6 +25,6 @@ galaxy_info:
     - "k3s"
     - "openstack"
     - "ccm"
-    - "cloud-provider"
+    - "cloudprovider"
 
 dependencies: []

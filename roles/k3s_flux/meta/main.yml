@@ -25,6 +25,6 @@ galaxy_info:
     - "k3s"
     - "flux"
     - "gitops"
-    - "continuous-delivery"
+    - "continuousdelivery"
 
 dependencies: []
